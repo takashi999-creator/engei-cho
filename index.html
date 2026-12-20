@@ -50,7 +50,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
 .rcraw{grid-column:1/-1}
 @media(max-width:760px){.rci{grid-template-columns:auto minmax(0,1fr)}.rci .rcn,.rci>input,.rci>select[data-rf=scat],.rci>span,.rcp2{grid-column:1/-1}}
 .recbox{border-top:2px dashed var(--line);margin-top:12px;padding-top:10px}
-.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+div.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 0;margin:0;border-bottom:1px solid var(--line)}
 .recn{font:inherit;display:flex;gap:8px;align-items:center;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;padding:0;min-height:44px}
 .recw{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
 .rec .btn{grid-row:1;grid-column:2}
@@ -64,7 +64,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
 .potp{display:flex;flex-direction:column;align-items:center;gap:4px}.potp .btn{min-height:34px;padding:2px 8px;font-size:13px}
 #areaNav{flex-wrap:nowrap}
 .areanav{flex-wrap:nowrap;overflow-x:auto;margin:8px 0 0;padding-bottom:2px;gap:6px}
-.areanav .chip{flex:none;white-space:nowrap}
+.areanav .chip,.areanav>span{flex:none;white-space:nowrap}
 .areanav .cnt{display:inline-block;min-width:1.6em;margin-left:6px;background:var(--leaf);color:#fff;border-radius:99px;font-size:13px;padding:0 6px;text-align:center}
 #map.full .areanav{margin:0}
 .maptab .top h1,.maptab .top p,.maptab .top svg{display:none}
@@ -74,6 +74,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
 #fullExit{display:none}#map.full #fullExit{display:flex}
 #map.full{position:fixed;inset:0;z-index:30;background:var(--bg);padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:6px;overflow:hidden}
 #map.full .maptop{margin:0}
+#map.full>*:not(.cadgrid){flex-shrink:0}
 #map.full #fullB{display:none}
 #map.full .fullctl{display:flex}
 #map.full .topts{margin:0;min-height:0}
@@ -183,7 +184,7 @@ h2{font-size:24px;margin:8px 0 12px;font-weight:900}
 .tag .vr{font-size:15px;color:var(--sub)}
 .tag .meta{font-size:15px;color:var(--sub);margin-top:6px}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.bd{font-size:14px;border-radius:8px;padding:2px 10px;background:var(--leafbg);color:var(--leaf);font-weight:700;white-space:nowrap}
+.bd{font-size:14px;border-radius:8px;padding:2px 10px;background:var(--leafbg);color:var(--leaf);font-weight:700;white-space:nowrap;max-width:100%;overflow-wrap:anywhere}.bd.w{white-space:normal}
 .bd.w{background:var(--warnbg);color:var(--warn)}
 .bd.y{background:#fff3c4;color:#6b5100}
 .tblbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -200,7 +201,7 @@ h2{font-size:24px;margin:8px 0 12px;font-weight:900}
 .lk span{font-weight:700}
 .lk.go{color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
 .lk.muted{color:var(--sub)}
-.bar .chips{flex:none}
+.bar .chips{flex:0 1 auto;min-width:0;max-width:100%}
 .empty{text-align:center;color:var(--sub);padding:40px 10px;border:2px dashed var(--line);border-radius:18px}
 label{display:block;font-weight:700;margin:16px 0 6px}
 label small{font-weight:500;color:var(--sub)}
@@ -493,7 +494,7 @@ textarea{min-height:90px}
     <div class="actions" style="margin-top:10px"><button class="btn warn" id="loadBk">読み込む（今のデータと置き換え）</button></div>
   </div>
   <p class="small">このソフトは無料・無保証です。使用によって起きた不具合や損害について作者は責任を負いません。ご自身の責任でお使いください。</p>
-  <p class="small">植物の情報は一般的な目安です。地域や環境で変わります。気温予報：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）。わが家の園芸帳 v4.2 ・ <a href="guide.html" target="_blank">使い方の説明書（印刷できます）</a></p>
+  <p class="small">植物の情報は一般的な目安です。地域や環境で変わります。気温予報：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）。わが家の園芸帳 v4.3 ・ <a href="guide.html" target="_blank">使い方の説明書（印刷できます）</a></p>
 </section>
 </main>
 
@@ -952,7 +953,7 @@ function renderList(){
     <span class="cv">${chara(p.name,80,isCold(p)?'cold':'')}</span>
     <div class="nm">${esc(p.name)}</div>${p.variety?`<div class="vr">${esc(p.variety)}</div>`:''}
     <div class="meta">📍 ${esc(p.spot||p.place)}<br>${esc(p.date||'')} ・ ${esc(p.store||'お店未記入')}</div>
-    <div class="badges">${p.gone?`<span class="bd w">${esc((p.gone.date||'').slice(0,7))} お別れ：${esc((p.gone.tags||[]).map(gtagName).join('・'))}</span>`:''}<span class="bd">${esc(p.place)}</span>${i?'<span class="bd">'+esc(i.cat)+'</span>'+coldBadge(i.cold):''}${(p.photos||[]).length?'<span class="bd">写真'+p.photos.length+'</span>':''}${p.pos?'':'<span class="bd y">図面に未配置</span>'}${p.sample?'<span class="bd y">見本</span>':''}</div></button>`}).join('')
+    <div class="badges">${p.gone?`<span class="bd w">${esc((p.gone.date||'').slice(0,7))} お別れ：${esc((p.gone.tags||[]).map(gtagName).join('・'))}</span>`:''}<span class="bd">${esc(p.place)}</span>${i?'<span class="bd">'+esc(i.cat)+'</span>'+coldBadge(i.cold):''}${(p.photos||[]).length?'<span class="bd">写真'+p.photos.length+'</span>':''}${p.pos||p.gone?'':'<span class="bd y">図面に未配置</span>'}${p.sample?'<span class="bd y">見本</span>':''}</div></button>`}).join('')
     :`<div class="empty">${S.plants.length?'見つかりませんでした':'まだ登録がありません。<br>「＋ 登録」から最初の1株をどうぞ'}</div>`;
 }
 $('q').addEventListener('input',renderList);
@@ -1512,13 +1513,13 @@ const short=s=>{s=String(s).replace(/（.*?）/g,'');return s.length>6?s.slice(0
 
 // 表示範囲
 function fit(){const {W,H}=M(),pad=4;views[mapM]={x:-pad,y:-pad,w:W*10+pad*2,h:H*10+pad*2};fitK[mapM]=kk()}
-function fitContent(){fit();const {W,H}=M();let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+function fitContent(all){fit();const {W,H}=M();let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
   S.areas.filter(a=>a.m===mapM).forEach(a=>{x1=Math.min(x1,a.x);y1=Math.min(y1,a.y);x2=Math.max(x2,a.x+a.w);y2=Math.max(y2,a.y+a.h)});
   S.lines.filter(l=>l.m===mapM).forEach(l=>{x1=Math.min(x1,l.x1,l.x2);y1=Math.min(y1,l.y1,l.y2);x2=Math.max(x2,l.x1,l.x2);y2=Math.max(y2,l.y1,l.y2)});
   S.plants.filter(p=>p.pos&&p.pos.m===mapM).forEach(p=>{x1=Math.min(x1,p.pos.x-.5);y1=Math.min(y1,p.pos.y-1);x2=Math.max(x2,p.pos.x+.5);y2=Math.max(y2,p.pos.y+.5)});
   if(x2<x1)return;x1=Math.max(-.3,x1-.3);y1=Math.max(-.3,y1-.3);x2=Math.min(W+.3,x2+.3);y2=Math.min(H+.3,y2+.3);
   let vw=(x2-x1)*10,vh=(y2-y1)*10;const A=(cad.clientWidth||1)/(cad.clientHeight||1),cx=(x1+x2)*5,cy=(y1+y2)*5;
-  if(innerWidth<600&&vh*A<vw){vw=Math.max(vw/1.5,vh*A);vh=vw/A}
+  if(!all&&innerWidth<600&&vh*A<vw){vw=Math.max(vw/1.5,vh*A);vh=vw/A}
   views[mapM]={x:innerWidth<600&&vw<(x2-x1)*10?x1*10-4:cx-vw/2,y:cy-vh/2,w:vw,h:vh}}
 // ひな形（メートル単位・上が北）
 const TPL={out:[
@@ -1588,7 +1589,7 @@ function drawMap(){
   const dragId=g&&g.k==='mp'&&g.moved?g.it.id:null,z=u(42),arrange=S.arrange!==false;
   const potIds=new Set(S.areas.filter(a=>a.pot&&a.m===mapM).map(a=>a.id));
   const vis=S.plants.filter(p=>p.pos&&p.pos.m===mapM&&!(p.pot&&potIds.has(p.pot)&&p.id!==dragId));
-  if(fan)fan.ids=fan.ids.filter(id=>vis.some(p=>p.id===id));if(fan&&!fan.list&&fan.ids.length<2)fan=null;if(fan&&fan.list&&!fan.ids.length)fan=null;const fanM=fan&&!fan.list?fan:null;
+  if(fan)fan.ids=fan.ids.filter(id=>fan.list?S.plants.some(p=>p.id===id&&!p.gone):vis.some(p=>p.id===id));if(fan&&!fan.list&&fan.ids.length<2)fan=null;if(fan&&fan.list&&!fan.ids.length)fan=null;const fanM=fan&&!fan.list?fan:null;
   dispPos={};
   const drawP=(p,x,y,zz=z,nl=false)=>{dispPos[p.id]={x:x/10,y:y/10};const lift=p.id===dragId;if(lift)zz*=1.3;h+=`<g data-p="${esc(p.id)}" transform="translate(${x-zz/2} ${y-zz*.7})"${lift?' class="lifted"':''}>`
      +`<circle cx="${zz/2}" cy="${zz/2}" r="${Math.max(zz*.7,u(24))}" fill="transparent"/>`
@@ -1712,12 +1713,12 @@ function renderAreaNav(){
   $('areaNav').innerHTML=list.length?`<span class="small" style="align-self:center;white-space:nowrap">区画で見る：</span><button class="chip" data-za="" aria-pressed="${!zoomA}">全体</button>`
     +list.map(a=>`<button class="chip" data-za="${esc(a.id)}" aria-pressed="${zoomA===a.id}">${esc(a.label||a.type)}<b class="cnt">${cnt[a.id]||0}</b></button>`).join(''):'';
 }
-function zoomArea(id){const a=S.areas.find(x=>x.id===id);zoomA=a?a.id:null;sel=null;
+function zoomArea(id){const a=S.areas.find(x=>x.id===id);zoomA=a?a.id:null;sel=a&&a.pot?{k:'a',id:a.id}:null;
   if(!a){fan=null;fitContent();drawMap();props();renderAreaNav();return}
   const ps=S.plants.filter(p=>areaOfP(p)===a);
   fan=ps.length?{ids:ps.map(p=>p.id),list:true,title:a.label||a.type}:null;
-  const m=Math.max(a.w,a.h)*1.2;views[mapM]={x:a.x*10-m,y:a.y*10-m,w:a.w*10+m*2,h:a.h*10+m*2};
-  drawMap();props();renderAreaNav();if(!ps.length)toast((a.label||a.type)+'には、まだ植物がありません')}
+  const m=Math.max(a.w,a.h)*1.2,cw=Math.max(a.w*10+m*2,70),chh=Math.max(a.h*10+m*2,70);views[mapM]={x:a.x*10+a.w*5-cw/2,y:a.y*10+a.h*5-chh/2,w:cw,h:chh};if($('map').classList.contains('full')&&innerWidth<600){const A=(cad.clientWidth||1)/(cad.clientHeight||1),v=views[mapM];if(v.w/v.h>A){const nh=v.w/A;v.y-=(nh-v.h)/2;v.h=nh}else{const nw=v.h*A;v.x-=(nw-v.w)/2;v.w=nw}v.y+=v.h*.25}
+  drawMap();props();try{$('props').scrollTop=0}catch(e){}renderAreaNav();if(!ps.length)toast((a.label||a.type)+'には、まだ植物がありません')}
 function renderTools(){
   renderAreaNav();
   $('gardenB').hidden=mapM!=='out';$('arrB').setAttribute('aria-pressed',S.arrange!==false);$('gardenB').setAttribute('aria-pressed',gardenOnly);
@@ -1814,7 +1815,7 @@ svg.addEventListener('pointerdown',e=>{
   if(ptrs.size===2){if(g&&g.moved&&g.before)restore(g.before);g=null;temp=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drawMap();return}
   if(ptrs.size>2)return;
   const pt=toSvg(e.clientX,e.clientY),x=pt.x/10,y=pt.y/10;let h=hit(e.target);
-  if((!h||h.k==='a')&&tool!=='rect'&&tool!=='line'&&tool!=='measure'&&tool!=='pot'){const R=44/kk()/10;let best=null,bd=R;
+  if((!h||h.k==='a')&&tool!=='rect'&&tool!=='line'&&tool!=='measure'&&tool!=='pot'){const R=(tool==="hand"?28:44)/kk()/10;let best=null,bd=R;
     for(const id in dispPos){const d=dispPos[id];if(!document.querySelector(`#msvg [data-p="${CSS.escape(id)}"]`))continue;const dd=Math.hypot(d.x-x,d.y-(y+R*.15));if(dd<bd){bd=dd;best=id}}
     if(best)h={k:'p',id:best}}
   g={x,y,px:e.clientX,py:e.clientY,moved:false,before:snap()};
@@ -1958,7 +1959,7 @@ $('map').addEventListener('click',e=>{
   else if(b.dataset.dt){drawType[mapM]=b.dataset.dt;renderTools()}
   else if(b.dataset.lt){lineType[mapM]=b.dataset.lt;renderTools()}
   else if(b.dataset.tp){pendP=pendP===b.dataset.tp?null:b.dataset.tp;renderTools();props()}
-  else if(b.dataset.z){const v=views[mapM];if(b.dataset.z==='fit'){fitContent();zoomA=null;fan=null;renderAreaNav();props()}else zoomAt(b.dataset.z==='in'?1.4:1/1.4,v.x+v.w/2,v.y+v.h/2);drawMap()}
+  else if(b.dataset.z){const v=views[mapM];if(b.dataset.z==='fit'){fitContent(true);zoomA=null;fan=null;renderAreaNav();props()}else zoomAt(b.dataset.z==='in'?1.4:1/1.4,v.x+v.w/2,v.y+v.h/2);drawMap()}
   else if(b.dataset.rot)commit(()=>{S.north=((S.north||0)+Number(b.dataset.rot)+360)%360});
   else if(b.dataset.sw){nk.color=b.dataset.sw;document.querySelectorAll('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sw===nk.color));$('nkColor').value=nk.color}
   else if(b.dataset.ac){const it=selItem();if(it)commit(()=>{it.color=b.dataset.ac})}
