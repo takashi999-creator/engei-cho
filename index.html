@@ -494,7 +494,7 @@ textarea{min-height:90px}
     <div class="actions" style="margin-top:10px"><button class="btn warn" id="loadBk">読み込む（今のデータと置き換え）</button></div>
   </div>
   <p class="small">このソフトは無料・無保証です。使用によって起きた不具合や損害について作者は責任を負いません。ご自身の責任でお使いください。</p>
-  <p class="small">植物の情報は一般的な目安です。地域や環境で変わります。気温予報：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）。わが家の園芸帳 v4.3 ・ <a href="guide.html" target="_blank">使い方の説明書（印刷できます）</a></p>
+  <p class="small">植物の情報は一般的な目安です。地域や環境で変わります。気温予報：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）。わが家の園芸帳 v4.4 ・ <a href="hajimete.html" target="_blank">はじめての方へ</a> ・ <a href="guide.html" target="_blank">使い方の説明書（印刷できます）</a></p>
 </section>
 </main>
 
@@ -1263,16 +1263,19 @@ function aiUI(){
   if(aiKind==='gemini'){$('aiState').innerHTML='<b>設定完了。AIが使えます。</b>辞書にない植物を調べる・写真で名前や虫を調べる、が使えます。';
     box.innerHTML=`<div class="btns"><button class="btn sub sm" id="aiTest">つながるか確認</button><button class="btn warn sm" id="aiOff">合言葉を消す</button></div>`;}
   else{$('aiState').innerHTML='AIを使うと、名前のわからない植物や虫を写真で調べられます。<b>使わなくても、記録・図面・お知らせはすべて使えます。</b>';
-    box.innerHTML=`<details class="guide"${getKey()?'':' open'}><summary>AIを使えるようにする（5分ほど・無料）</summary>
+    box.innerHTML=`<details class="guide"${getKey()?'':' open'}><summary>AIを使えるようにする（5〜10分・無料）</summary>
+     <p style="margin:8px 0"><a class="btn sub sm" href="hajimete.html#ai" target="_blank" rel="noopener">絵つきの説明を見る（はじめての方へ）</a></p>
      <ol class="steps">
       <li><b>Google の「AI Studio」を開きます</b><br><a class="btn sm" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">AI Studio を開く ↗</a></li>
-      <li><b>Google アカウントでログインします</b><br>Gmail と同じアカウントで大丈夫です。</li>
-      <li><b>「APIキーを作成」を押します</b><br>英語で「Create API key」と出ることもあります。</li>
-      <li><b>表示された長い文字をコピーします</b><br>これが「AIを使うための合言葉」です。横のコピーのボタンを押すと簡単です。</li>
+      <li><b>Google アカウントでログインします</b><br>Gmail と同じアカウントで大丈夫です。利用規約が出たら、内容を読んで、よければ同意して進みます。</li>
+      <li><b>「APIキーを作成」を押します</b><br>英語で「Create API key」と出ることもあります。はじめての方は、キーがもう1つ出来ていることがあります。そのときは、それを押して手順6へ進みます。</li>
+      <li><b>キーに名前を付けて、「プロジェクトを作成」を選びます</b><br>名前はどちらも自由です（例：engeicho）。</li>
+      <li><b>「キーを作成」を押します</b><br>「お支払い情報を設定」は押さなくて大丈夫です。</li>
+      <li><b>「キーをコピー」を押します</b><br>出てきた長い文字が「AIを使うための合言葉」です。</li>
       <li><b>下の欄に貼り付けて「つながるか確認」を押します</b><br><input id="aiKey" type="password" autocomplete="off" placeholder="ここに合言葉を貼り付け" aria-label="AIの合言葉（APIキー）">
        <div class="btns"><button class="btn" id="aiSave">つながるか確認</button><button class="btn sub sm" id="aiShow">文字を表示</button></div><div id="aiMsg"></div></li>
      </ol>
-     <ul class="small notes"><li>無料の範囲で使います。<b>支払いの設定をしなければ、料金はかかりません。</b></li><li>無料の範囲では、送った写真や文章が Google のサービス改善に使われることがあります。人の顔や住所が写った写真は送らないでください。</li><li>合言葉は、ほかの人に教えないでください（家族が代わりに設定するのは大丈夫です）。</li><li>家族に設定してもらうときは、家族が作った合言葉を LINE などで送ってもらい、ここに貼り付けます。</li></ul></details>`}
+     <ul class="small notes"><li>Google の決まりで、キーを作れるのは18歳以上の方です。</li><li>無料の範囲で使います。<b>支払いの設定をしなければ、料金はかかりません。</b></li><li>無料の範囲では、送った写真や文章が Google のサービス改善に使われることがあります。人の顔や住所が写った写真は送らないでください。</li><li>合言葉は、ほかの人に教えないでください（家族が代わりに設定するのは大丈夫です）。</li><li>家族に設定してもらうときは、家族が作った合言葉を LINE などで送ってもらい、ここに貼り付けます。</li></ul></details>`}
 }
 async function aiTry(key){const msg=$('aiMsg');if(msg)msg.innerHTML='<p class="small">確認しています…</p>';
   try{const s=geminiSample(key);const r=await s.json('「OK」という1つのキーを持つJSON {"ok":true} だけを返してください。');if(!r)throw {};

@@ -1,6 +1,6 @@
 // わが家の園芸帳：オフラインでも開けるようにするための仕組み
-const CACHE = 'engei-v4.3';
-const SHELL = ['./', './index.html', './manifest.json', './guide.html', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'engei-v4.4';
+const SHELL = ['./', './index.html', './manifest.json', './guide.html', './hajimete.html', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
